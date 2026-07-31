@@ -20,6 +20,12 @@ public class Terminal {
                 JOptionPane.showMessageDialog(null, "Aqui estão os dados da receita!\nValor: " + valorReceita + "\nDescrição: " + descricaoReceita + "\nCategoria: " + categoriaReceita);
                 break;
             case 2:
+                String valorDespesa = JOptionPane.showInputDialog("Valor: ");
+                double valor2 = Double.parseDouble(valorDespesa);
+                String descricaoDespesa = JOptionPane.showInputDialog("Descrição: ");
+                String categoriaDespesa = JOptionPane.showInputDialog("Categoria: ");
+                Despesa despesa = new Despesa(valor2, descricaoDespesa, categoriaDespesa);
+                JOptionPane.showMessageDialog(null, "Aqui estão os dados da sua despesa!\nValor: " + valor2 + "\nDescrição: " + descricaoDespesa + "\nCategoria: " + categoriaDespesa);
                 break;
             default:
         }
