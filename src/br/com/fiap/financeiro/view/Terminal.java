@@ -28,6 +28,7 @@ public class Terminal {
                 JOptionPane.showMessageDialog(null, "Aqui estão os dados da sua despesa!\nValor: " + valor2 + "\nDescrição: " + descricaoDespesa + "\nCategoria: " + categoriaDespesa);
                 break;
             default:
+                JOptionPane.showMessageDialog(null, "Opção inválida!");
         }
     }
 }
