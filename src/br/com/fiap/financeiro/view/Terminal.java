@@ -8,7 +8,10 @@ public class Terminal {
         JOptionPane.showMessageDialog(null, "Bem-vindo ao Sistema de Gestão Financeira!");
 
         int opcao;
-        do {  //adicionando um do while para o sistema não parar abruptamente após o fim de um registro do usuário
+        double totalReceitas = 0; // acumula o total de receitas
+        double totalDespesas = 0; // acumula o total de despesas
+
+        do {
             String entrada = JOptionPane.showInputDialog("1 - Cadastrar Receita\n2 - Cadastrar Despesa\n3 - Sair");
             opcao = Integer.parseInt(entrada);
 
@@ -28,6 +31,7 @@ public class Terminal {
                         case 4: categoriaReceita = "Lazer"; break;
                     }
                     Receita receita = new Receita(valor, descricaoReceita, categoriaReceita);
+                    totalReceitas += valor; // soma ao total de receitas
                     JOptionPane.showMessageDialog(null, "Receita cadastrada!\nValor: " + receita.getValor() + "\nDescrição: " + receita.getDescricao() + "\nCategoria: " + receita.getCategoria());
                     break;
 
@@ -46,16 +50,18 @@ public class Terminal {
                         case 4: categoriaDespesa = "Lazer"; break;
                     }
                     Despesa despesa = new Despesa(valor2, descricaoDespesa, categoriaDespesa);
+                    totalDespesas += valor2; // soma ao total de despesas
                     JOptionPane.showMessageDialog(null, "Despesa cadastrada!\nValor: " + despesa.getValor() + "\nDescrição: " + despesa.getDescricao() + "\nCategoria: " + despesa.getCategoria());
                     break;
 
                 case 3:
-                    JOptionPane.showMessageDialog(null, "Até mais!");
+                    double saldo = totalReceitas - totalDespesas; // calcula o saldo final
+                    JOptionPane.showMessageDialog(null, "Até mais!\n\n=== Resumo Financeiro ===\nTotal de Receitas: R$ " + totalReceitas + "\nTotal de Despesas: R$ " + totalDespesas + "\nSaldo: R$ " + saldo);
                     break;
 
                 default:
                     JOptionPane.showMessageDialog(null, "Opção inválida!");
             }
-        } while (opcao != 3); // repete as escolhas até o usuário escolher sair
+        } while (opcao != 3);
     }
 }
